@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap');
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+  color: #333;
+  text-align: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Header */
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #ff3366;
+  font-size: 50px;
+  text-shadow: 2px 2px 10px #ff99cc;
+}
+
+/* Buttons */
+button {
+  font-family: 'Pacifico', cursive;
+  font-size: 22px;
+  padding: 15px 35px;
+  margin: 15px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  background: #ff3366;
+  color: white;
+  transition: transform 0.2s;
+  position: relative;
+}
+button:hover { transform: scale(1.1); }
+
+/* Love message + Valentine Week */
+.love-message, .week-days {
+  display: none;
+  font-size: 20px;
+  background: #fff0f5;
+  border: 2px solid #ff99cc;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 700px;
+  box-shadow: 2px 2px 15px rgba(255, 51, 102, 0.3);
+  line-height: 1.6;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Teddy GIFs */
+.teddy-container { display: flex; justify-content: center; margin: 30px 0; gap: 20px; flex-wrap: wrap; }
+.teddy-container img { width: 150px; height: auto; border-radius: 20px; box-shadow: 2px 2px 10px rgba(255,0,102,0.3); }
+
+/* Big I LOVE YOU */
+.love-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 60px;
+  color: #ff3366;
+  font-weight: bold;
+  text-shadow: 2px 2px 8px #ff99cc;
+  margin: 20px 0;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* Valentine week day GIFs */
+.week-days .day { margin: 20px; }
+.week-days .day img { width: 200px; border-radius: 20px; box-shadow: 2px 2px 10px rgba(255,0,102,0.3); }
+
+/* Floating hearts */
+.heart { position: absolute; font-size: 20px; color: #ff3366; animation: float 5s linear infinite; }
+@keyframes float { 0% { transform: translateY(0) translateX(0); opacity:1; } 100% { transform: translateY(-800px) translateX(50px); opacity:0; } }
+
+</style>
+</head>
+<body>
+
+<h1>Will You Be My Valentine? 💖</h1>
+<button id="yesBtn">YES</button>
+<button id="noBtn">NO 😅</button>
+
+<!-- Love message -->
+<div class="love-message" id="loveMessage">
+  <h2>My Love for You 💌</h2>
+  <p>"Naa enna solradhu nu theriyala, Unna idhu varaikum romba kashta paduthiten, enaku theriyum…"</p>
+  <p>"Naa unna paathukuren, edhukum bayapadadha… ini naa endha kaaranathukaga vum unna vittu poga maten, naa eppovume iruken…"</p>
+  <p>"Unakaaga ini eppodhum naan irupen 🫶… Oru tight hug kedaikumaa?…"</p>
+  <p>"I love You sooo much that I can’t even express 😍… I miss you… miss you…"</p>
+
+  <!-- Teddy GIFs -->
+  <div class="teddy-container">
+    <img src="https://media.giphy.com/media/l41lFw057lAJQMwg0/giphy.gif" alt="Teddy Hugging">
+    <img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif" alt="Teddy Kissing">
+  </div>
+
+  <!-- Big I LOVE YOU -->
+  <div class="love-text">I LOVE YOU ❤️</div>
+</div>
+
+<!-- Valentine Week -->
+<div class="week-days" id="weekDays">
+  <h2>Valentine’s Week 🎁</h2>
+  <div class="day">
+    <h3>Propose Day 💌</h3>
+    <img src="https://media.giphy.com/media/3o6ZtaO9BZHcOjmErm/giphy.gif" alt="Propose">
+  </div>
+  <div class="day">
+    <h3>Chocolate Day 🍫</h3>
+    <img src="https://media.giphy.com/media/3o7aCTfyhYawdOXcFW/giphy.gif" alt="Chocolate">
+  </div>
+  <div class="day">
+    <h3>Hug Day 🤗</h3>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Hug">
+  </div>
+  <div class="day">
+    <h3>Kiss Day 😘</h3>
+    <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif" alt="Kiss">
+  </div>
+  <!-- Add more days if needed -->
+</div>
+
+<footer>💖 Love you sooo much, Abhii! 💖</footer>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const loveMessage = document.getElementById('loveMessage');
+const weekDays = document.getElementById('weekDays');
+
+// YES button shows all love content
+yesBtn.addEventListener('click', () => {
+  loveMessage.style.display='block';
+  weekDays.style.display='block';
+  yesBtn.style.display='none';
+  noBtn.style.display='none';
+});
+
+// NO button trick – moves away
+noBtn.addEventListener('mouseenter', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className='heart';
+  heart.textContent='❤️';
+  heart.style.left = Math.random()*window.innerWidth+'px';
+  heart.style.fontSize = (10+Math.random()*20)+'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
